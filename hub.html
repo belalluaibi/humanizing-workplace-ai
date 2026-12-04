@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Collaboration Hub</title>
+<style>
+:root{--deep:#123b3b;--teal:#0d9488;--blue:#2563eb;--amber:#d97706;--red:#dc2626;--slate:#64748b;--ink:#20323d;--muted:#4b6070;--line:#d9e5e3;--bg:#f2f6f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit}a{color:#075f59}button,select,textarea,input:not([type=checkbox]){border:1px solid #9eb8b6;border-radius:7px;padding:.55rem .7rem;background:white;color:var(--ink);min-width:0;max-width:100%}button{cursor:pointer;font-weight:650}button.primary{background:#086760;color:#fff;border-color:#086760}button.danger{color:#9f1d1d}button:hover{box-shadow:0 0 0 2px #0d948840}button:disabled{cursor:default;opacity:.65}textarea{width:100%;min-height:84px}.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:5;background:#fff;padding:.5rem}:focus-visible{outline:3px solid #a34700;outline-offset:3px}
+[hidden]{display:none!important}aside.shell{position:fixed;inset:0 auto 0 0;width:238px;background:var(--deep);color:#fff;padding:25px 15px;overflow:auto}.brand{font-size:19px;line-height:1.15;margin:0 0 .4rem}.subtitle{color:#bceae1;margin:0 0 1.4rem;font-size:13px}.shell nav{display:grid;gap:4px}.shell nav button,.shell nav a{background:transparent;border:1px solid transparent;color:#fff;text-align:left;text-decoration:none;padding:.55rem .65rem;border-radius:7px;font-weight:600}.shell nav [aria-current=page]{background:#e1f4ef;color:#123b3b}.aux{border-top:1px solid #69918d;margin-top:1.15rem;padding-top:.85rem}.menu{display:none}
+main{margin-left:238px;padding:26px clamp(15px,4vw,56px);max-width:1550px}.toolbar,.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}.toolbar label,.field{display:grid;gap:.25rem;font-weight:650}.toolbar select{width:100%}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#075f59;font-weight:700}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.06;margin:.22rem 0 .45rem;letter-spacing:-.025em}h2{font-size:1.35rem;margin-bottom:.45rem}h3{font-size:1rem;margin-bottom:.35rem}p{margin-bottom:.7rem}.muted,.meta{color:var(--muted)}.meta{font-size:13px}.pagehead{margin:1.45rem 0 .9rem}.notice{padding:.55rem .7rem;border-left:4px solid var(--teal);background:#e8f6f2;margin:.6rem 0}.notice.warn{border-color:var(--amber);background:#fff4df}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.8rem}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1rem}.metric b{display:block;font-size:1.6rem}.stack{display:grid;gap:.7rem;margin:.65rem 0 1rem}.row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.badge{display:inline-block;background:#e2f3ee;color:#15514a;border-radius:20px;padding:.15rem .55rem;font-size:13px;font-weight:650}.badge.warn{background:#fff1d7;color:#754200}.record summary{cursor:pointer;font-weight:700}.record[open] summary{margin-bottom:.65rem}.record ul{margin:.4rem 0;padding-left:1.35rem}.record p:last-child,.card p:last-child{margin-bottom:0}.flow{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}.flow li{background:#e6f2ef;padding:.4rem .6rem;border-radius:6px}.check{display:block;margin:.35rem 0}.field{margin:.4rem 0}.field input,.field select,.field textarea{font-weight:400}.history{border-left:2px solid var(--line);padding-left:.8rem}.empty{padding:.75rem;background:#fff;border-radius:8px}.filters{margin:.7rem 0}.result{font-weight:650;color:#075f59}.source{white-space:pre-wrap}.utility{margin:.6rem 0}dialog{border:1px solid var(--line);border-radius:12px;max-width:min(90vw,600px);padding:1.1rem;color:var(--ink)}dialog::backdrop{background:#102c2bb0}.toast{min-height:1.5rem;color:#075f59}.sectionhelp{margin-top:1rem}
+@media(max-width:940px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){aside.shell{position:static;width:auto;padding:13px 15px}.brand{display:inline-block;margin-right:.65rem}.subtitle{margin:0 0 .5rem}.menu{display:inline-block}.shell nav[hidden]{display:none}.shell nav{grid-template-columns:repeat(2,minmax(0,1fr))}main{margin:0;padding:14px}.cols{grid-template-columns:1fr}}
+@media(max-width:360px){.toolbar{grid-template-columns:1fr}.metric{padding:.55rem}}
+.chart{display:grid;gap:.45rem;margin:.65rem 0}.bartrack{height:.6rem;background:#dce7e8;border-radius:8px;overflow:hidden}.bartrack span{height:100%;display:block;background:#0d766d}.metric[data-metric-view]{text-align:left}.metric[data-metric-view]:hover{border-color:#075f59}.flow li:not(:last-child)::after{content:' →';color:#365c5a}.hubmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;text-align:center;margin:.7rem 0}.hubmap span{padding:.4rem;background:#e6f2ef;border-radius:6px}.hubmap strong{grid-column:1/-1;background:#123b3b;color:#fff;padding:.55rem;border-radius:6px}.recordlist{display:grid;gap:.35rem;margin:.55rem 0}.recordlist > div{border-bottom:1px solid var(--line);padding:.35rem 0}.details-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}fieldset{min-width:0;border:1px solid #a9c3bd;border-radius:7px;margin:.55rem 0}input[type=range]{width:100%;accent-color:#086760}.flow li{overflow-wrap:anywhere}@media(max-width:520px){.hubmap{grid-template-columns:repeat(2,minmax(0,1fr))}}.metric{min-width:0;overflow-wrap:anywhere}.metric b{font-size:clamp(1.12rem,3vw,1.6rem)}.card,.cols>*,.toolbar>*{min-width:0}.meta,.recordlist{overflow-wrap:anywhere}</style></head>
+<body><a class="skip" href="#workspace">Skip to dashboard</a>
+<aside class="shell"><p class="brand">Workplace<br>Collaboration Hub</p><p class="subtitle">AI-Assisted. Human-Verified.</p><button class="menu" id="menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Dashboard sections">
+<button data-view="overview" aria-current="page">Overview</button><button data-view="weekly">Weekly Updates</button><button data-view="actions">Action Items</button><button data-view="risk">Risks &amp; Opportunities</button><button data-view="lessons">Lessons Learned</button><button data-view="review">AI Review &amp; Approval</button>
+<button class="aux" data-view="help">How to Use</button><a href="guide.html">Implementation Guide</a><button data-view="about">About This Project</button><button data-view="feedback">Participant Feedback</button><button id="reset">Reset Demonstration</button>
+</nav></aside>
+<main id="workspace" tabindex="-1"><p class="eyebrow">Fictional workplace demonstration</p><div class="toolbar" id="globals"></div><p class="toast" id="notice" role="status"></p><div id="content"></div><footer><a href="index.html">Project home</a></footer></main>
+<dialog id="source-dialog" aria-labelledby="source-title"><h2 id="source-title"></h2><p id="source-body" class="source"></p><form method="dialog"><button>Close source</button></form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset the demonstration?</h2><p>This clears changes saved by this browser and restores the original fictional records.</p><form method="dialog" class="row"><button value="cancel" autofocus>Cancel</button><button value="reset" class="danger">Reset demonstration</button></form></dialog>
+<script id="seed" type="application/json">{"schema":3,"departments":["Project Controls","Preconstruction","Engineering","Procurement & Subcontracts","Estimating","Executive Leadership"],"projects":{"Alpha":{"scope":"200 MW Solar","phase":"Early engineering","health":[{"status":"Watch","text":"Labor forecast exceeds baseline and design approval timing is unconfirmed.","refs":["S-A1","S-P1"]},{"status":"Watch","text":"Design and purchase order dependency is open. The $22,000 figure is a forecast impact.","refs":["S-A2","S-P2"]}]},"Bravo":{"scope":"100 MW / 200 MWh battery energy storage","phase":"Preconstruction","health":[{"status":"Watch","text":"Commercial setup and budget authorization need review.","refs":["S-B1"]},{"status":"Watch","text":"Commercial documents reviewed. Equipment commitments are still blocked pending budget confirmation.","refs":["S-B2"]}]},"Charlie":{"scope":"Substation","phase":"Execution","health":[{"status":"On plan","text":"The fictional execution team confirmed its installation window. The purchasing proposal is still under evaluation.","refs":["S-C1"]},{"status":"On plan","text":"The delivery windows remain confirmed. The opportunity does not set this health classification.","refs":["S-C2"]}]}},"sources":{"S-A1":{"week":1,"title":"Alpha · Engineering weekly meeting","text":"Engineering Manager: We expect to finish reviewing the design package next week, but we haven't confirmed a date.\nProject Controls: Let's follow up on both items at our next weekly meeting.\nEngineering baseline: 1,000 labor hours. Forecast: 1,250 hours. Potential provisional exposure: $30,000. Additional design revisions are a possible contributor."},"S-P1":{"week":1,"title":"Alpha · Procurement weekly meeting","text":"Procurement Manager: Once Engineering approves the package, we can coordinate the purchase order release.\nProject Controls: No Friday deadline was agreed."},"S-B1":{"week":1,"title":"Bravo · Preconstruction and Procurement","text":"Payment terms and contract exhibits need review. The team must not commit equipment until budget authorization is confirmed. No financial impact has been quantified."},"S-C1":{"week":1,"title":"Charlie · Purchasing options","text":"Procurement will evaluate combined material purchasing. Preliminary comparable-scope estimate is $45,000 potential savings. Charlie needs delivery at its next installation window. The other fictional project needs its material in a later window. Both windows must be preserved."},"S-A2":{"week":2,"title":"Alpha · Labor forecast and supplier follow-up","text":"The baseline remains 1,000 hours. Revised forecast remains 1,250 hours. Preliminary $30,000 exposure was refined to a $22,000 forecast impact after reviewing design revisions and remaining work. No actual cost outcome has been confirmed. Supplier expects delivery next week, but no date is confirmed. Project Controls and Engineering reviewed the forecast and moved the estimating question to a separate follow-up."},"S-P2":{"week":2,"title":"Alpha · Joint scheduling checkpoint","text":"Engineering confirms the design review must finish before approval. Procurement confirms it can coordinate purchase order release after approval. Project Controls coordinates the next weekly check. Both departments confirm the dependency. Calendar due date remains pending."},"S-B2":{"week":2,"title":"Bravo · Commercial setup follow-up","text":"Preconstruction and Procurement reviewed payment terms and contract exhibits. The contract setup checklist is retained. Budget approval is still outstanding. Do not commit equipment before confirmation."},"S-C2":{"week":2,"title":"Charlie · Comparable purchasing outcome","text":"Comparable original quotes total $240,000. Confirmed fictional combined invoices total $202,000 for the same scope, quantities, and terms, with the two approved delivery windows preserved. The realized purchasing difference is $38,000. The preliminary estimate was $45,000. No contribution from AI was measured."},"S-L2":{"week":2,"title":"Weekly lessons review","text":"Engineering and Estimating agreed to consider a scope-specific allowance for anticipated revisions. No universal estimating allowance was approved. Charlie's comparison supports checking comparable scope and delivery before sharing the purchasing lesson. Project Controls requested confirming any AI-generated owner and deadline with the people who will do the work."},"S-S2":{"week":2,"title":"Alpha supplier follow-up","text":"Procurement: The supplier expects delivery next week, but has not confirmed a date. Project Controls: Keep the date unconfirmed and ask again at the next weekly meeting."}},"actions":[{"id":"A-001","project":"Alpha","text":"Review engineering labor forecast","kind":"Departmental","depts":["Engineering","Project Controls"],"week":1,"refs":[{"week":1,"id":"S-A1"},{"week":2,"id":"S-A2"}],"versions":[{"week":1,"snapshotWeek":1,"text":"Review engineering labor forecast","owner":"Engineering Manager","due":"Pending confirmation","status":"Open","priority":"Normal","verified":true,"progress":"Added in weekly meeting.","evidence":"","blocker":"","dependency":"Confirm reviewed hours and forecast basis.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""},{"week":2,"snapshotWeek":2,"text":"Review engineering labor forecast","owner":"Engineering Manager","due":"Pending confirmation","status":"Resolved","priority":"Normal","verified":true,"progress":"Team verified the resolution.","evidence":"S-A2","blocker":"","dependency":"Confirm reviewed hours and forecast basis.","event":"Week 2 review","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Engineering Manager"},{"id":"A-002","project":"Alpha","text":"Confirm design approval timing and coordinate PO release","kind":"Interdepartmental","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"week":1,"refs":[{"week":1,"id":"S-P1"},{"week":2,"id":"S-P2"}],"versions":[{"week":1,"snapshotWeek":1,"text":"Confirm design approval timing and coordinate PO release","owner":"Project Controls","due":"Pending confirmation","status":"Open","priority":"High","verified":true,"progress":"Added in weekly meeting.","evidence":"","blocker":"","dependency":"Design approval precedes purchase order release.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""},{"week":2,"snapshotWeek":2,"text":"Confirm design approval timing and coordinate PO release","owner":"Project Controls","due":"Pending confirmation","status":"Open","priority":"High","verified":true,"progress":"Carried forward for the next weekly review.","evidence":"","blocker":"Design approval precedes purchase order release.","dependency":"Design approval precedes purchase order release.","event":"Week 2 review","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Project Controls"},{"id":"A-003","project":"Bravo","text":"Review payment terms and contract exhibits","kind":"Individual","depts":["Project Controls","Preconstruction"],"week":1,"refs":[{"week":1,"id":"S-B1"},{"week":2,"id":"S-B2"}],"versions":[{"week":1,"snapshotWeek":1,"text":"Review payment terms and contract exhibits","owner":"Project Controls Manager","due":"Pending confirmation","status":"Open","priority":"Normal","verified":true,"progress":"Added in weekly meeting.","evidence":"","blocker":"","dependency":"Confirm the reviewed exhibits.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""},{"week":2,"snapshotWeek":2,"text":"Review payment terms and contract exhibits","owner":"Project Controls Manager","due":"Pending confirmation","status":"Resolved","priority":"Normal","verified":true,"progress":"Team verified the resolution.","evidence":"S-B2","blocker":"","dependency":"Confirm the reviewed exhibits.","event":"Week 2 review","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Project Controls Manager"},{"id":"A-004","project":"Bravo","text":"Confirm budget before equipment commitments","kind":"Interdepartmental","depts":["Preconstruction","Procurement & Subcontracts","Project Controls"],"week":1,"refs":[{"week":1,"id":"S-B1"},{"week":2,"id":"S-B2"}],"versions":[{"week":1,"snapshotWeek":1,"text":"Confirm budget before equipment commitments","owner":"Project Controls","due":"Pending confirmation","status":"Open","priority":"High","verified":true,"progress":"Added in weekly meeting.","evidence":"","blocker":"","dependency":"Budget confirmation precedes equipment commitments.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""},{"week":2,"snapshotWeek":2,"text":"Confirm budget before equipment commitments","owner":"Project Controls","due":"Pending confirmation","status":"Open","priority":"High","verified":true,"progress":"Carried forward for the next weekly review.","evidence":"","blocker":"Budget confirmation precedes equipment commitments.","dependency":"Budget confirmation precedes equipment commitments.","event":"Week 2 review","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Project Controls"},{"id":"A-005","project":"Charlie","text":"Evaluate combined purchasing","kind":"Departmental","depts":["Procurement & Subcontracts","Project Controls"],"week":1,"refs":[{"week":1,"id":"S-C1"},{"week":2,"id":"S-C2"}],"versions":[{"week":1,"snapshotWeek":1,"text":"Evaluate combined purchasing","owner":"Procurement Manager","due":"Pending confirmation","status":"Open","priority":"Normal","verified":true,"progress":"Added in weekly meeting.","evidence":"","blocker":"","dependency":"Preserve both project delivery windows.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""},{"week":2,"snapshotWeek":2,"text":"Evaluate combined purchasing","owner":"Procurement Manager","due":"Pending confirmation","status":"Resolved","priority":"Normal","verified":true,"progress":"Team verified the resolution.","evidence":"S-C2","blocker":"","dependency":"Preserve both project delivery windows.","event":"Week 2 review","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Procurement Manager"},{"id":"A-006","project":"Alpha","text":"Review future engineering estimating assumptions","kind":"Interdepartmental","depts":["Estimating","Engineering"],"week":2,"refs":[{"week":2,"id":"S-A2"},{"week":2,"id":"S-L2"}],"versions":[{"week":2,"snapshotWeek":2,"text":"Review future engineering estimating assumptions","owner":"Estimating Manager","due":"Pending confirmation","status":"Open","priority":"Normal","verified":true,"progress":"New in Week 2.","evidence":"","blocker":"","dependency":"Confirm scope before applying allowance.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Estimating Manager"},{"id":"A-007","project":"Charlie","text":"Share combined purchasing lesson","kind":"Interdepartmental","depts":["Procurement & Subcontracts","Estimating"],"week":2,"refs":[{"week":2,"id":"S-C2"},{"week":2,"id":"S-L2"}],"versions":[{"week":2,"snapshotWeek":2,"text":"Share combined purchasing lesson","owner":"Procurement Manager","due":"Pending confirmation","status":"Open","priority":"Normal","verified":true,"progress":"New in Week 2.","evidence":"","blocker":"","dependency":"Share verified comparable scope and delivery assumptions.","event":"Baseline","nextReview":"Next weekly meeting","completion":"","transfer":"","reason":""}],"coordinator":"Procurement Manager"}],"risks":[{"id":"R-001","project":"Alpha","title":"Engineering labor overage","category":"Risk","owner":"Engineering","depts":["Engineering","Project Controls","Estimating"],"week":1,"refs":["S-A1","S-A2","A-001","A-006","LL-001"],"versions":[{"week":1,"status":"New","original":30000,"remaining":30000,"prob":null,"outcome":"No outcome confirmed in Week 1.","context":"Potential labor exposure based on early forecast.","strategy":"Review engineering scope and remaining rework.","verified":true,"progress":"Identified during baseline meeting.","event":"Week 1 baseline","confirmedAmount":null},{"week":2,"status":"Monitoring","original":30000,"remaining":22000,"prob":null,"outcome":"$22,000 forecast impact. No actual cost yet.","context":"Additional design revisions and scope uncertainty.","strategy":"Review engineering scope and remaining rework.","verified":true,"progress":"Week 2 supporting record reviewed.","event":"Week 2 review","confirmedAmount":null}]},{"id":"R-002","project":"Alpha","title":"Design approval and PO release delay","category":"Risk","owner":"Engineering","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"week":1,"refs":["S-P1","S-P2","A-002","LL-004"],"versions":[{"week":1,"status":"New","original":null,"remaining":null,"prob":null,"outcome":"No outcome confirmed in Week 1.","context":"Approval timing unconfirmed.","strategy":"Confirm dependency and next review.","verified":true,"progress":"Identified during baseline meeting.","event":"Week 1 baseline","confirmedAmount":null},{"week":2,"status":"Monitoring","original":null,"remaining":null,"prob":null,"outcome":"Actual impact unavailable.","context":"Design approval must precede purchase order release.","strategy":"Confirm dependency and next review.","verified":true,"progress":"Week 2 supporting record reviewed.","event":"Week 2 review","confirmedAmount":null}]},{"id":"R-003","project":"Bravo","title":"Equipment commitments before budget confirmation","category":"Risk","owner":"Preconstruction","depts":["Preconstruction","Project Controls","Procurement & Subcontracts"],"week":1,"refs":["S-B1","S-B2","A-004","LL-003"],"versions":[{"week":1,"status":"New","original":null,"remaining":null,"prob":null,"outcome":"No outcome confirmed in Week 1.","context":"Budget review pending.","strategy":"Hold commitments and confirm funding.","verified":true,"progress":"Identified during baseline meeting.","event":"Week 1 baseline","confirmedAmount":null},{"week":2,"status":"Monitoring","original":null,"remaining":null,"prob":null,"outcome":"Actual impact unavailable.","context":"Authorization is pending.","strategy":"Hold commitments and confirm funding.","verified":true,"progress":"Week 2 supporting record reviewed.","event":"Week 2 review","confirmedAmount":null}]},{"id":"R-004","project":"Bravo","title":"Incomplete financial and commercial setup","category":"Risk","owner":"Preconstruction","depts":["Preconstruction","Procurement & Subcontracts","Project Controls"],"week":1,"refs":["S-B1","S-B2","A-003","LL-003"],"versions":[{"week":1,"status":"New","original":null,"remaining":null,"prob":null,"outcome":"No outcome confirmed in Week 1.","context":"Payment terms and exhibits pending.","strategy":"Check documents and record the remaining approval.","verified":true,"progress":"Identified during baseline meeting.","event":"Week 1 baseline","confirmedAmount":null},{"week":2,"status":"Monitoring","original":null,"remaining":null,"prob":null,"outcome":"Commercial checklist reviewed. No confirmed financial impact.","context":"Payment terms and exhibits required review.","strategy":"Check documents and record the remaining approval.","verified":true,"progress":"Contract exhibits and payment terms were reviewed. Continue monitoring while budget confirmation and broader financial setup remain incomplete.","event":"Week 2 review","confirmedAmount":null}]},{"id":"O-001","project":"Charlie","title":"Combined material purchasing","category":"Opportunity","owner":"Procurement & Subcontracts","depts":["Procurement & Subcontracts","Estimating","Executive Leadership"],"week":1,"refs":["S-C1","S-C2","A-005","A-007","LL-002"],"versions":[{"week":1,"status":"New","original":45000,"remaining":45000,"prob":null,"outcome":"No outcome confirmed in Week 1.","context":"Early estimate for same materials and delivery scope.","strategy":"Compare scope, terms and delivery before sharing.","verified":true,"progress":"Identified during baseline meeting.","event":"Week 1 baseline","confirmedAmount":null},{"week":2,"status":"Outcome confirmed","original":45000,"remaining":0,"prob":100,"outcome":"$38,000 realized purchasing difference for comparable scope. No AI attribution.","context":"Baseline quotes $240,000. Final invoices $202,000. Both delivery windows preserved.","strategy":"Compare scope, terms and delivery before sharing.","verified":true,"progress":"Week 2 supporting record reviewed.","event":"Week 2 review","confirmedAmount":38000}]},{"id":"O-002","project":"Alpha","title":"Improve future engineering estimating assumptions","category":"Opportunity","owner":"Engineering","depts":["Engineering","Estimating"],"week":2,"refs":["S-A2","S-L2","A-006","LL-001"],"versions":[{"week":2,"status":"Monitoring","original":null,"remaining":null,"prob":null,"outcome":"No measured outcome.","context":"Scope-specific revisions may help inform future estimates.","strategy":"Estimating reviews applicability before use.","verified":true,"progress":"Week 2 supporting record reviewed.","event":"Week 2 review","confirmedAmount":null}]}],"lessons":[{"id":"LL-001","project":"Alpha","title":"Engineering estimating assumptions","depts":["Engineering","Estimating","Project Controls"],"category":"Estimating","experience":"Additional revisions increased the fictional forecast. $22,000 is a forecast impact.","refs":["S-A2","S-L2","R-001","A-006"],"week":2,"applications":[],"versions":[{"week":2,"status":"Verified","recommendation":"Review revision uncertainty and scope in the next comparable estimate.","recipients":["Engineering","Estimating"],"event":"Week 2 baseline"}]},{"id":"LL-002","project":"Charlie","title":"Combined material purchasing","depts":["Procurement & Subcontracts","Estimating","Executive Leadership"],"category":"Purchasing","experience":"Comparable quotes and invoices support a fictional purchasing difference of $38,000.","refs":["S-C2","O-001","A-007"],"week":2,"applications":[],"versions":[{"week":2,"status":"Verified","recommendation":"Compare scope, terms and both delivery windows before combining orders.","recipients":["Procurement & Subcontracts"],"event":"Week 2 baseline"}]},{"id":"LL-003","project":"Bravo","title":"Early financial readiness","depts":["Preconstruction","Project Controls","Procurement & Subcontracts"],"category":"Readiness","experience":"Commercial checklist items were reviewed, but budget approval remains pending.","refs":["S-B2","R-003","R-004"],"week":2,"applications":[],"versions":[{"week":2,"status":"Under review","recommendation":"Confirm budget before equipment commitments and verify contract exhibits early.","recipients":[],"event":"Week 2 baseline"}]},{"id":"LL-004","project":"Alpha","title":"Responsible AI verification","depts":["Project Controls","Engineering","Procurement & Subcontracts"],"category":"Responsible AI","experience":"The fictional draft invented a date and misassigned the action.","refs":["S-A1","S-P1","S-P2","A-002"],"week":2,"applications":[],"versions":[{"week":2,"status":"Verified","recommendation":"Confirm responsibility and timing against approved meeting evidence.","recipients":["Project Controls"],"event":"Week 2 baseline"}]}],"updates":[{"id":"U-001","week":1,"project":"Alpha","title":"Engineering labor forecast increased from 1,000 to 1,250 hours","depts":["Engineering","Project Controls","Estimating"],"categories":{"Financial updates":"The fictional baseline is 1,000 hours. The revised forecast is 1,250 hours, up 250 hours (25%).","New action items":"A-001 reviews the forecast basis.","Risks":"R-001 records $30,000 preliminary potential exposure."},"refs":["S-A1","A-001","R-001"]},{"id":"U-002","week":1,"project":"Alpha","title":"Design package review expected next week; date unconfirmed","depts":["Engineering","Project Controls","Procurement & Subcontracts"],"categories":{"General updates":"Engineering expects review next week. No date was confirmed.","Dependencies":"The resulting approval is relevant to the purchase order."},"refs":["S-A1","A-002"]},{"id":"U-003","week":1,"project":"Alpha","title":"Procurement PO release depends on Engineering approval","depts":["Procurement & Subcontracts","Engineering","Project Controls"],"categories":{"Dependencies":"Release follows design approval.","New action items":"A-002 coordinates a shared follow-up."},"refs":["S-P1","A-002","R-002"]},{"id":"U-004","week":1,"project":"Bravo","title":"Initial financial and commercial setup remains incomplete","depts":["Preconstruction","Project Controls","Procurement & Subcontracts"],"categories":{"General updates":"Payment terms and contract exhibits require review.","New action items":"A-003 tracks the commercial review.","Risks":"R-004 records the incomplete setup."},"refs":["S-B1","A-003","R-004"]},{"id":"U-005","week":1,"project":"Bravo","title":"Equipment requisitions require budget confirmation","depts":["Preconstruction","Project Controls","Procurement & Subcontracts"],"categories":{"Decisions":"Hold equipment commitments until budget authorization is confirmed.","New action items":"A-004 tracks budget confirmation.","Escalations":"Bring unresolved authorization to the budget decision owner."},"refs":["S-B1","A-004","R-003"]},{"id":"U-006","week":1,"project":"Charlie","title":"Potential $45,000 combined purchasing opportunity","depts":["Procurement & Subcontracts","Project Controls","Estimating"],"categories":{"Opportunities":"Comparable scope and both delivery windows must be preserved. $45,000 is potential.","New action items":"A-005 evaluates the option."},"refs":["S-C1","A-005","O-001"]},{"id":"U-007","week":2,"project":"Alpha","title":"Engineering scope reviewed; revised forecast impact documented","depts":["Engineering","Project Controls","Estimating"],"categories":{"Financial updates":"The $22,000 figure is a revised forecast impact. No actual cost was confirmed.","Previous action items":"A-001 resolution records the review of forecast basis."},"refs":["S-A2","A-001","R-001","LL-001"]},{"id":"U-008","week":2,"project":"Alpha","title":"Design approval remains outstanding","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"categories":{"Dependencies":"Design approval must precede purchase order release.","Previous action items":"A-002 remains a live follow-up. Check the linked action for current status."},"refs":["S-P2","A-002","R-002"]},{"id":"U-009","week":2,"project":"Bravo","title":"Commercial review completed; equipment budget remains unconfirmed","depts":["Preconstruction","Project Controls","Procurement & Subcontracts"],"categories":{"Decisions":"Continue the hold on equipment commitments.","Previous action items":"The review of contract exhibits and payment terms is complete. A-004 still tracks confirmation.","Escalations":"Budget authorization still needs a responsible decision owner."},"refs":["S-B2","A-003","A-004","R-003","LL-003"]},{"id":"U-010","week":2,"project":"Charlie","title":"Fictional $38,000 purchasing outcome supported by comparable records","depts":["Procurement & Subcontracts","Project Controls","Estimating","Executive Leadership"],"categories":{"Financial updates":"$240,000 comparable baseline and $202,000 invoices support the $38,000 outcome.","Opportunities":"Both agreed delivery windows were preserved.","New action items":"A-007 follows up on sharing.","Lessons learned":"Share comparable scope and delivery assumptions through LL-002."},"refs":["S-C2","A-005","A-007","O-001","LL-002"]},{"id":"U-011","week":2,"project":"Alpha","title":"Estimating and Engineering to review original design revision assumptions","depts":["Estimating","Engineering","Project Controls"],"categories":{"New action items":"A-006 reviews the applicability of lessons to future estimates.","Lessons learned":"Consider design revisions and scope on comparable projects. No universal allowance was agreed."},"refs":["S-L2","A-006","LL-001","O-002"]},{"id":"U-012","week":2,"project":"Alpha","title":"Tentative supplier delivery","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"categories":{},"refs":["S-S2","A-002"]}],"reviews":[{"id":"AI-001","project":"Alpha","title":"Invented deadline and incorrect ownership","source":"S-P2","target":"A-002","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"week":2,"error":true,"draft":"Release the purchase order by Friday. Owner: Engineering Manager.","suggestion":"Confirm design approval timing and coordinate the subsequent purchase order release. Engineering and Procurement confirm responsibilities. Project Controls coordinates. Due date pending.","status":"Pending","history":[{"week":2,"event":"Simulated draft queued","text":"Release the purchase order by Friday. Owner: Engineering Manager."}]},{"id":"AI-002","project":"Alpha","title":"Tentative supplier delivery date presented as confirmed","source":"S-S2","target":"U-012","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"week":2,"error":true,"draft":"Supplier delivery next week is confirmed.","suggestion":"Supplier expects delivery next week. No date is confirmed. Follow up at the next weekly meeting.","status":"Pending","history":[{"week":2,"event":"Simulated draft queued","text":"Supplier delivery next week is confirmed."}]},{"id":"AI-003","project":"Charlie","title":"Potential savings presented as realized savings","source":"S-C2","target":"O-001","depts":["Procurement & Subcontracts","Project Controls","Estimating"],"week":2,"error":true,"draft":"Combined purchasing realized $45,000 in savings.","suggestion":"The $45,000 figure was an estimate. Comparable quotes and invoices support $38,000 realized purchasing savings.","status":"Pending","history":[{"week":2,"event":"Simulated draft queued","text":"Combined purchasing realized $45,000 in savings."}]},{"id":"AI-004","project":"Alpha","title":"Unsupported engineering estimating generalization","source":"S-L2","target":"LL-001","depts":["Engineering","Estimating","Project Controls"],"week":2,"error":true,"draft":"Use the same design contingency on all future projects.","suggestion":"Review whether anticipated design revisions and scope uncertainty warrant a project-specific estimating allowance.","status":"Pending","history":[{"week":2,"event":"Simulated draft queued","text":"Use the same design contingency on all future projects."}]},{"id":"AI-005","project":"Bravo","title":"Accurate commercial update requiring routine confirmation","source":"S-B2","target":"U-009","depts":["Preconstruction","Procurement & Subcontracts","Project Controls"],"week":2,"error":false,"draft":"Payment terms and exhibits were reviewed. Budget approval remains open.","suggestion":"Payment terms and exhibits were reviewed. Budget approval remains open.","status":"Pending","history":[{"week":2,"event":"Simulated draft queued","text":"Payment terms and exhibits were reviewed. Budget approval remains open."}]},{"id":"AI-006","project":"Alpha","title":"Accurate cross-department dependency requiring agreement","source":"S-P2","target":"A-002","depts":["Engineering","Procurement & Subcontracts","Project Controls"],"week":2,"error":false,"draft":"Design approval precedes purchase order release. Both groups should confirm their responsibilities.","suggestion":"Design approval precedes purchase order release. Both groups should confirm their responsibilities.","status":"Pending","history":[{"week":2,"event":"Simulated draft queued","text":"Design approval precedes purchase order release. Both groups should confirm their responsibilities."}]}]}</script>
+<script>
+'use strict';
+const seed = JSON.parse(document.querySelector('#seed').textContent);
+const clone = value => JSON.parse(JSON.stringify(value));
+const key = 'tem598-hub-v3-public';
+let persistent = true;
+let state = clone(seed),savedRevision=null;
+try { const saved = localStorage.getItem(key); if (saved) { const loaded = JSON.parse(saved); if (loaded.schema === seed.schema) {state = loaded;savedRevision=saved;} } }
+catch { persistent = false; }
+const settings = {week:2, project:'All projects', department:'All departments', audience:'Project Teams'};
+const sections = {
+  overview:['Overview','See the current verified picture, open dependencies, and weekly movement.'],
+  weekly:['Weekly Updates','Compare verified notes and build the next agenda from open work.'],
+  actions:['Action Items','Track confirmed responsibilities, blockers and resolution evidence.'],
+  risk:['Risks & Opportunities','Review possible impacts separately from verified outcomes.'],
+  lessons:['Lessons Learned','Find evidence, share verified lessons, and record how departments use them.'],
+  review:['AI Review & Approval','Compare fictional sources with simulated drafts before sharing.'],
+  help:['How to Use This Dashboard','Follow the two fictional pilots or explore a section.'],
+  about:['About This Project','Humanizing Workplace AI: Improving Cross-Department Collaboration and Knowledge Sharing'],
+  feedback:['Participant Feedback','Voluntary review of the two course deliverables.']
+};
+let view='overview', opened='', statusFilter='', categoryFilter='', query='', reviewId='AI-001';
+let pendingFocus='',metricFilter='';
+const actionStatuses=['Open','In progress','Blocked','Resolved','Reopened','Cancelled'];
+const riskStatuses=['New','Under assessment','Open','Response underway','Monitoring','Outcome confirmed','Closed','Reopened','Cancelled'];
+const openAction=x=>!['Resolved','Cancelled'].includes(x.status);
+const reviewStates=['Pending','Published','Returned','Rejected','Reopened'];
+const updateCats=['General updates','Financial updates','Previous action items','New action items','Decisions','Risks','Opportunities','Dependencies','Lessons learned','Escalations'];
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status = x => '<span class="badge'+(/Pending|Reopened|Blocked|Outstanding|Under review/.test(x)?' warn':'')+'">'+esc(x)+'</span>';
+const input = (label,name,value='',type='text')=>'<label class="field">'+esc(label)+'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'"></label>';
+const field = (label,name,value='')=>'<label class="field">'+esc(label)+'<textarea name="'+name+'">'+esc(value)+'</textarea></label>';
+const select = (label,name,vals,current)=>'<label class="field">'+esc(label)+'<select name="'+name+'">'+vals.map(v=>'<option'+(v===current?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+const btn = (label, klass='')=>'<button class="'+klass+'">'+esc(label)+'</button>';
+const flow=(...steps)=>'<ol class="flow">'+steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>';
+const refs = ids => '<div class="row">'+[...new Set((ids||[]).filter(v=>typeof v==='string'||v.week<=settings.week).map(v=>typeof v==='string'?v:v.id))].filter(id=>state.sources[id]?state.sources[id].week<=settings.week:[...state.actions,...state.lessons,...state.risks,...state.updates].some(x=>x.id===id&&x.week<=settings.week)).map(id=>'<button type="button" data-ref="'+esc(id)+'">'+esc(id)+'</button>').join('')+'</div>';
+const empty = '<p class="empty">No records match these filters.</p>';
+const card = (title,body)=>'<section class="card"><h2>'+esc(title)+'</h2>'+body+'</section>';
+const record = (id,title,meta,body)=>'<details class="card record" data-record="'+esc(id)+'"'+(opened===id?' open':'')+'><summary>'+esc(id)+' · '+esc(title)+'</summary><div class="meta">'+meta+'</div>'+body+'</details>';
+const money = n => n==null ? 'Unquantified' : new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const weekName=w=>'Week '+w;
+function save(message){
+  try { if (persistent) {const next=JSON.stringify(state);localStorage.setItem(key,next);savedRevision=next;} } catch { persistent=false; }
+  render();
+  $('notice').textContent=message+(persistent?'':' Storage is unavailable. Changes last for this tab only.');
+}
+function refreshSharedState(){
+ if(!persistent)return true;
+ try{
+  const current=localStorage.getItem(key);
+  if(current!==savedRevision){state=current?JSON.parse(current):clone(seed);savedRevision=current;render();report('Another tab changed the dataset. The current version was loaded. Review it before saving.');return false;}
+ }catch{persistent=false;}
+ return true;
+}
+function latest(items, week=settings.week){return items.filter(x=>x.week<=week).at(-1);}
+function inScope(r){
+  return (!r.week || r.week<=settings.week) &&
+    (settings.project==='All projects'||r.project===settings.project) &&
+    (settings.department==='All departments'||r.depts?.includes(settings.department));
+}
+function textMatch(r){
+  if(!query)return true;
+  const {versions,applications,history,...visible}=r;
+  return JSON.stringify(visible).toLowerCase().includes(query.toLowerCase());
+}
+function actions(){
+  return state.actions.filter(inScope).map(item=>({...item,...latest(item.versions),week:item.week,category:item.kind}));
+}
+function riskRows(){
+  return state.risks.filter(inScope).map(item=>({...item,...latest(item.versions)}));
+}
+function lessons(){return state.lessons.filter(inScope).map(item=>({...item,...latest(item.versions)}));}
+function reviews(){return state.reviews.filter(inScope);}
+function approvedReviews(){return reviews().filter(x=>x.week===settings.week&&x.status==='Published');}
+function options(id,vals,value){return vals.map(v=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(typeof v==='number'?weekName(v):v)+'</option>').join('');}
+function scopes(){
+ $('globals').innerHTML=[['week','Reporting period',[1,2]],['project','Project',['All projects',...Object.keys(seed.projects)]],['department','Department',['All departments',...seed.departments]],['audience','Audience',['Project Teams','Estimating','Executive Leadership']]].map(([id,label,values])=>'<label>'+label+'<select id="'+id+'">'+options(id,values,settings[id])+'</select></label>').join('');
+}
+function scopeFilters(values, cats=[]){
+ return '<div class="row filters"><label>Search <input id="search" type="search" placeholder="Find a record" value="'+esc(query)+'"></label>'+
+ (values.length?'<label>Status <select id="statusFilter">'+options('statusFilter',['All statuses',...values],statusFilter||'All statuses')+'</select></label>':'')+
+ (cats.length?'<label>Category <select id="categoryFilter">'+options('categoryFilter',['All categories',...cats],categoryFilter||'All categories')+'</select></label>':'')+'</div>';
+}
+function history(events){
+ return '<details class="utility"><summary>Version and review history ('+events.length+')</summary><div class="history">'+events.map(x=>'<p>'+esc('Week '+x.week+' · '+[x.event,x.status,x.text,x.owner,x.due,x.nextReview,x.completion,x.progress,x.evidence,x.transfer,x.reason].filter(Boolean).join(' · '))+'</p>').join('')+'</div></details>';
+}
+function matches(item, keyName='status'){return textMatch(item)&&(!statusFilter||item[keyName]===statusFilter)&&(!categoryFilter||item.category===categoryFilter);}
+
+function totals(week){
+ const old=settings.week;settings.week=week;
+ try{
+  const a=actions();
+  return {total:a.length,open:a.filter(openAction).length,resolved:a.filter(x=>x.status==='Resolved').length,
+   fresh:a.filter(x=>x.week===week).length,carry:a.filter(x=>x.week<week&&openAction(x)).length,cross:a.filter(x=>x.kind==='Interdepartmental').length};
+ }finally{settings.week=old;}
+}
+const list = (rows, line)=>rows.length?'<div class="recordlist">'+rows.map(x=>'<div>'+esc(line(x))+refs([x.id])+'</div>').join('')+'</div>':'<p class="meta">No records in this scope.</p>';
+function bars(rows,max){
+ return '<div class="chart">'+rows.map(([label,n,formatted])=>'<div><strong>'+esc(label)+'</strong> · '+esc(formatted??n)+'<div class="bartrack" aria-hidden="true"><span style="width:'+Math.min(100,Math.max(0,n/(max||1)*100))+'%"></span></div></div>').join('')+'</div>';
+}
+function overview(){
+ const a=actions(),r=riskRows(),l=lessons(),q=reviews(),t=totals(settings.week);
+ const metrics=[['Total actions',t.total,'actions',''],['Outstanding',t.open,'actions','open'],['Resolved',t.resolved,'actions','resolved'],['New actions',t.fresh,'actions','new'],['Interdepartmental',t.cross,'actions','cross'],['Pending AI reviews',q.filter(pendingReview).length,'review','pending'],['Risks and opportunities',r.length,'risk',''],['Verified lessons learned',l.filter(x=>x.status==='Verified').length,'lessons','verified']];
+ const open=a.filter(openAction),dep=open.filter(x=>x.kind==='Interdepartmental'&&x.verified);
+ const updates=weeklyRows(),verifiedRisks=r.filter(x=>x.verified),verifiedLessons=l.filter(x=>x.status==='Verified');
+ const financial=updates.filter(x=>x.categories['Financial updates']);
+ const briefing=settings.audience==='Estimating'?
+  '<div class="cols">'+card('Forecast assumptions and procurement evidence',list(financial,x=>x.project+' · '+x.categories['Financial updates']))+
+  card('Execution feedback for future bids',list(verifiedLessons.filter(x=>x.depts.includes('Estimating')||x.recipients.includes('Estimating')),x=>x.recommendation)+list(open.filter(x=>x.depts.includes('Estimating')),x=>x.text))+'</div>':
+  settings.audience==='Executive Leadership'?
+  '<div class="cols">'+card('Significant exposure and confirmed outcomes',list(verifiedRisks.filter(x=>x.remaining>0||x.confirmedAmount!=null),x=>x.project+' · '+x.outcome))+
+  card('Escalations and decisions',list(updates.filter(x=>x.categories.Escalations),x=>x.project+' · '+x.categories.Escalations)+list(dep,x=>x.dependency))+'</div>':
+  '<div class="cols">'+card('Responsibilities and next meeting priorities',list(open.filter(x=>x.verified),x=>x.coordinator+' · '+x.text+' · '+(x.blocker||x.due)))+
+  card('Coordination and risks',list(dep,x=>x.dependency)+list(verifiedRisks.filter(x=>!['Closed','Cancelled'].includes(x.status)),x=>x.title+' · '+x.status))+'</div>';
+ const health=Object.entries(state.projects).filter(([id])=>settings.project==='All projects'||settings.project===id).map(([id,p])=>{
+  const snap=p.health[settings.week-1],mine=x=>x.project===id;
+  return record(id,p.scope,esc(p.phase)+' · '+status(snap.status),'<p>'+esc(snap.text)+'</p><p class="meta">BESS means battery energy storage system; PCM means Project Controls Manager.</p>'+refs(snap.refs)+
+  '<h3>Outstanding responsibilities and dependencies</h3>'+list(open.filter(mine),x=>x.text+(x.kind==='Interdepartmental'?' · '+x.dependency:''))+
+  '<h3>Financial developments</h3>'+list(financial.filter(mine),x=>x.categories['Financial updates'])+
+  '<h3>Risks, opportunities and verified lessons</h3>'+refs([...r.filter(mine),...verifiedLessons.filter(mine)].map(x=>x.id)));
+ }).join('');
+ const comparison=totals(1);
+ const progress=bars([['Resolved',t.resolved],['Outstanding',t.open],['Newly identified',t.fresh],['Carried forward',t.carry]],t.total)+
+ '<p class="meta">Week 1 baseline in this scope: '+comparison.open+' outstanding, '+comparison.resolved+' resolved. Selected week: '+t.open+' outstanding, '+t.resolved+' resolved.</p>';
+ return '<div class="grid metrics">'+metrics.map(([label,n,v,f])=>'<button class="card metric" data-metric-view="'+v+'" data-metric-filter="'+f+'"><span>'+label+'</span><b data-metric="'+label+'">'+n+'</b></button>').join('')+'</div>'+
+ card('Weekly action movement',progress)+'<h2 class="sectionhelp">'+esc(settings.audience)+' briefing</h2>'+briefing+'<h2 class="sectionhelp">Project health · human assessments</h2><div class="stack">'+health+'</div>'+
+ card('Departmental collaboration','<div class="hubmap"><strong>Project Controls · coordinates and verifies</strong>'+['Preconstruction','Engineering','Procurement & Subcontracts','Estimating','Executive Leadership','Project teams'].map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+flow('AI assists with capture','Departments verify meaning and responsibility','People decide what to share'));
+}
+function pendingReview(x){return ['Pending','Returned','Reopened'].includes(x.status);}
+function weeklyRows(){
+ return state.updates.filter(inScope).filter(x=>x.week===settings.week).flatMap(x=>{
+  const reviews=state.reviews.filter(r=>r.target===x.id);
+  const p=reviews.find(r=>r.status==='Published'), flagged=reviews.some(r=>r.status==='Reopened');
+  if(!Object.keys(x.categories).length&&!p&&!flagged)return [];
+  const categories=p?{...x.categories,'General updates':p.published.text}:x.categories;
+  return [{...x,categories,flagged}];
+ });
+}
+function linkedUpdateDetails(x){
+ const approved=x.flagged?'<p class="notice warn">Under correction. The earlier approved publication is preserved in review history.</p>':'';
+ return approved+Object.entries(x.categories).filter(([name])=>!categoryFilter||name===categoryFilter).map(([k,v])=>'<h3>'+esc(k)+'</h3><p>'+esc(v)+'</p>').join('')+refs(x.refs);
+}
+function weekly(){
+ const scoped=weeklyRows().filter(x=>settings.audience==='Project Teams'||(settings.audience==='Estimating'?x.depts.includes('Estimating')||x.project==='Charlie':Boolean(x.categories['Financial updates']||x.categories.Escalations||x.categories.Decisions)));
+ const rows=scoped.filter(x=>textMatch(x)&&(!categoryFilter||categoryFilter in x.categories));
+ const a=actions(),prior=a.filter(x=>x.week===1),older=state.updates.filter(x=>x.week===1&&inScope(x));
+ return scopeFilters([],updateCats)+card('Weekly collaboration cycle',flow('Department meetings','Capture transcript','AI proposes records','People verify','Share and follow up next week')+
+  '<details><summary>How one discussion creates linked information</summary>'+flow('Original transcript','Verified update','Actions or risks','Lessons and management briefing')+refs(settings.week===1?['S-A1','U-001','A-001','R-001']:['S-A2','U-007','A-001','R-001','LL-001'])+'</details>')+
+  '<div class="stack">'+(rows.map(x=>record(x.id,x.title,esc(x.project+' · '+x.depts.join(', '))+' · '+status(x.flagged?'Reopened · under correction':'Verified shared update'),linkedUpdateDetails(x))).join('')||empty)+'</div>'+
+  '<details class="card record"><summary>Compare reporting periods</summary>'+
+  (settings.week===1?'<p>Week 1 is the baseline. Later events are excluded.</p>':
+   '<h3>Identified last week</h3>'+list(older,x=>x.title)+'<h3>Resolved</h3>'+list(prior.filter(x=>x.status==='Resolved'),x=>x.text)+
+   '<h3>Carried forward and needs follow-up</h3>'+list(prior.filter(openAction),x=>x.text+' · '+(x.blocker||x.nextReview))+
+   '<h3>New responsibilities</h3>'+list(a.filter(x=>x.week===2),x=>x.text)+'<h3>What changed</h3>'+list(scoped.filter(x=>!x.flagged),x=>x.title))+'</details>'+
+  '<details class="card record sectionhelp"><summary>Simulated next-meeting agenda</summary><p>AI-assisted proposal for people to verify and finalize.</p><button type="button" data-agenda>Show proposed agenda</button><div id="agenda" aria-live="polite"></div></details>';
+}
+function actionView(){
+ const rows=actions().filter(x=>matches(x)&&(!metricFilter||({open:openAction,resolved:x=>x.status==='Resolved',new:x=>x.week===settings.week,cross:x=>x.kind==='Interdepartmental'})[metricFilter](x)));
+ return scopeFilters(actionStatuses,['Individual','Departmental','Interdepartmental'])+
+ card('Engineering and Procurement dependency',flow('Engineering design review','Approved design package','Procurement PO release')+'<p>Project Controls coordinates timing, financial implications and follow-up. PO means purchase order. The purpose is to provide context for collaboration and corrections.</p>'+'<p>A-002 corresponds to <a href="guide.html#practice-action">Step 3 practice: Can you identify the AI-generated errors?</a></p>')+
+ '<div class="stack">'+(rows.map(x=>{
+  const meta=esc(x.project+' · '+x.kind+' · '+x.priority+' priority')+' · '+status(x.status)+(x.week===settings.week?' · '+status('New this week'):'');
+  const details='<p><strong>Identified:</strong> Week '+x.week+' · <strong>Participating departments:</strong> '+esc(x.depts.join(', '))+'</p><p><strong>Primary coordinator:</strong> '+esc(x.coordinator)+' · <strong>Confirmed responsibility:</strong> '+esc(x.owner)+' · <strong>Due:</strong> '+esc(x.due)+' · <strong>Next review:</strong> '+esc(x.nextReview||'Next weekly meeting')+' · <strong>Completion date:</strong> '+esc(x.completion||'Pending')+'</p><p><strong>Progress:</strong> '+esc(x.progress)+'</p><p><strong>Blocker / dependency:</strong> '+esc([x.blocker,x.dependency].filter(Boolean).join(' · ')||'None recorded')+'</p><p><strong>Verification:</strong> '+esc(x.verified?'Responsibilities confirmed':'Pending confirmation')+' · <strong>Resolution evidence:</strong> '+esc(x.evidence||'Pending')+'</p>'+(x.reason?'<p>Decision reason: '+esc(x.reason)+'</p>':'')+(x.transfer?'<p>Transferred blocker: '+esc(x.transfer)+'</p>':'')+refs([...x.refs,...state.risks.filter(r=>r.refs.includes(x.id)).map(r=>r.id),...state.lessons.filter(l=>l.refs.includes(x.id)).map(l=>l.id)])+history(x.versions.filter(v=>v.week<=settings.week));
+  const form=settings.week===2?'<form data-kind="action" data-id="'+x.id+'"><div class="cols">'+input('Action description','text',x.text)+input('Responsible role or group','owner',x.owner)+input('Due date or pending status','due',x.due)+select('Status','status',actionStatuses,x.status)+input('Next review','nextReview',x.nextReview)+input('Agreed completion date','completion',x.completion,'date')+select('Priority','priority',['Normal','High'],x.priority)+input('Blocker','blocker',x.blocker)+input('Transfer blocker to documented follow-up action ID','transfer',x.transfer)+input('Cancellation or reopening reason','reason',x.reason)+'</div>'+field('Weekly progress','progress',x.progress)+input('Resolution evidence or source reference','evidence',x.evidence)+'<label class="check"><input name="verified" type="checkbox"> I confirmed the responsibilities with the affected roles.</label>'+btn('Save weekly progress','primary')+'</form>':'<p class="meta">Historical snapshot.</p>';
+  return record(x.id,x.text,meta,details+form);
+ }).join('')||empty)+'</div>'+card('Weekly follow-up exercise','<p>Open A-002, review its source, and save a verified weekly update. Record the due date as pending until agreed. Keep A-002 open or blocked while design approval or purchase order coordination is pending. Resolve it only after the affected departments confirm completion and you record supporting evidence.</p>'+refs(['A-002','S-P1','S-P2'])) ;
+}
+function riskView(){
+ const all=riskRows(),rows=all.filter(x=>matches(x));
+ const risks=all.filter(x=>x.category==='Risk'),ops=all.filter(x=>x.category==='Opportunity');
+ const sum=(rows,k)=>{const amounts=rows.filter(x=>x.verified&&x[k]!=null).map(x=>x[k]);return amounts.length?amounts.reduce((a,b)=>a+b,0):null;};
+ const open=all.filter(x=>!['Closed','Cancelled','Outcome confirmed'].includes(x.status)).length;
+ const values=[['Total risks',risks.length],['Total opportunities',ops.length],['Outstanding records',open],['Confirmed outcomes',all.filter(x=>x.verified&&['Outcome confirmed','Closed'].includes(x.status)).length],['Original quantified risk exposure',money(sum(risks,'original'))],['Current remaining quantified exposure',money(sum(risks,'remaining'))],['Original potential opportunities',money(sum(ops,'original'))],['Confirmed risk cost outcomes',money(sum(risks,'confirmedAmount'))],['Confirmed opportunity outcomes',money(sum(ops,'confirmedAmount'))],['Unquantified records',all.filter(x=>x.original==null||x.remaining==null).length]];
+ const summaries='<div class="grid metrics">'+values.map(([label,n])=>'<div class="card metric">'+label+'<b>'+n+'</b></div>').join('')+'</div>';
+ const alpha=risks.find(x=>x.id==='R-001'),charlie=ops.find(x=>x.id==='O-001');
+ const comparison='<div class="cols">'+(alpha?card('Alpha engineering labor',bars([['Budget hours',1000],['Forecast hours',1250]],1250)+'<p>250 hours higher · 25% increase.</p>'+bars([['Original exposure',alpha.original??0,money(alpha.original)],['Selected-week forecast impact',alpha.remaining??0,money(alpha.remaining)]],Math.max(alpha.original||0,alpha.remaining||0))+'<p>Forecast change is separate from actual cost or mitigation savings.</p>'):'')+
+ (charlie?card('Charlie combined purchasing',bars([['Original potential',charlie.original??0,money(charlie.original)],['Confirmed outcome',charlie.confirmedAmount??0,charlie.confirmedAmount==null?'Not yet confirmed':money(charlie.confirmedAmount)]],Math.max(charlie.original||0,charlie.confirmedAmount||0))+(charlie.confirmedAmount!=null&&charlie.original>0?'<p>'+money(charlie.original-charlie.confirmedAmount)+' below original potential · '+(charlie.confirmedAmount/charlie.original*100).toFixed(1)+'% achieved.</p>':'')+refs(charlie.refs)):'')+'</div>';
+ return summaries+comparison+scopeFilters(riskStatuses,['Risk','Opportunity'])+card('Risk and opportunity lifecycle',flow('Risk or opportunity','Response strategy','Verified outcome','Lesson learned','Relevant departments','Future projects'))+
+ '<div class="stack">'+(rows.map(x=>{
+  const weighted=x.remaining==null||x.prob==null?null:x.remaining*x.prob/100;
+  const detail='<p><strong>Original potential:</strong> '+money(x.original)+' · <strong>Current remaining:</strong> '+money(x.remaining)+' · <strong>Probability:</strong> '+(x.prob==null?'Unquantified':x.prob+'%')+' · <strong>Weighted:</strong> '+money(weighted)+'</p><p><strong>Outcome:</strong> '+esc(x.outcome)+'</p><p><strong>Context and strategy:</strong> '+esc(x.context)+' '+esc(x.strategy)+'</p><p><strong>Participating:</strong> '+esc(x.depts.join(', '))+' · <strong>Owner:</strong> '+esc(x.owner)+'</p><p><strong>Weekly progress:</strong> '+esc(x.progress)+' · <strong>Verification:</strong> '+esc(x.verified?'Human verified':'Pending verification')+'</p>'+refs(x.refs)+history(x.versions.filter(v=>v.week<=settings.week));
+  const form=settings.week===2?'<form data-kind="risk" data-id="'+x.id+'"><div class="cols">'+input('Original potential impact ($)','original',x.original??'','number')+input('Current remaining impact ($)','remaining',x.remaining??'','number')+input('Probability (0–100%)','prob',x.prob??'','number')+select('Status','status',riskStatuses,x.status)+input('Confirmed financial outcome ($)','confirmedAmount',x.confirmedAmount??'','number')+input('Status decision or supporting reason','reason',x.reason)+'</div>'+field('Actual outcome or forecast label','outcome',x.outcome)+field('Response strategy','strategy',x.strategy)+field('Weekly progress','progress',x.progress)+'<label class="check"><input type="checkbox" name="verified"> I verified the assumptions, strategy and any confirmed outcome.</label>'+btn('Save Risk/Ops review','primary')+'</form>':'';
+  return record(x.id,x.title,esc(x.project+' · '+x.category)+' · '+status(x.status),detail+form);
+ }).join('')||empty)+'</div>'+
+
+ card('Compare probability-weighted exposure','<p>Illustrative calculation. Changes here do not edit the Risk/Ops register.</p><form data-kind="calculator"><div class="cols">'+
+ '<fieldset><legend>Original assessment</legend>'+input('Original impact ($)','amount1',30000,'number')+input('Original probability (0–100%)','prob1',75,'range')+'</fieldset>'+
+ '<fieldset><legend>Revised assessment</legend>'+input('Revised impact ($)','amount2',20000,'number')+input('Revised probability (0–100%)','prob2',50,'range')+'</fieldset></div>'+btn('Calculate exposure')+'</form><p id="calc-result" role="status"></p>')+
+ (settings.week===2?card('Opportunity review exercise','<p>Simulated draft: Combined purchasing realized $45,000 in savings. Check the source and correct the amount and classification.</p>'+refs(['S-C2','O-001'])+
+ '<form data-kind="opportunityExercise">'+select('Classification','classification',['Potential estimate','Confirmed outcome'],'Potential estimate')+input('Amount supported by the invoices ($)','corrected',45000,'number')+'<label class="check"><input type="checkbox" name="sourceChecked"> I checked comparable scope and delivery in the source.</label>'+btn('Check corrected assessment','primary')+'<p class="result" role="status"></p></form>'):'');
+}
+function calculateRisk(form){
+ const data=new FormData(form),x=fin(data,'amount1'),y=fin(data,'amount2'),p=fin(data,'prob1'),q=fin(data,'prob2');
+ const a=x==null?null:x*p/100,b=y==null?null:y*q/100;
+ $('calc-result').textContent=x<0||y<0?'Enter nonnegative financial impacts.':
+  'Original ('+p+'%): '+money(a)+' · Revised ('+q+'%): '+money(b)+' · Change: '+money(a==null||b==null?null:b-a)+
+  ' · Percentage change: '+(a>0&&b!=null?((b-a)/a*100).toFixed(1)+'%':'Not available');
+
+}
+function lessonView(){
+ const rows=lessons().filter(x=>matches(x)&&(!metricFilter||x.status==='Verified'));
+ return scopeFilters(['Draft','Under review','Verified'],['Estimating','Purchasing','Readiness','Responsible AI','Employee contribution'])+
+ card('Organizational learning',flow('Experience','Capture','Verify','Share','Apply','Evaluate','Future experience')+'<p>Engineering shares verified scope changes with Estimating. Estimating decides whether the lesson applies to the next bid.</p>')+
+ card('Engineering feedback to Estimating',bars([['Original budget',1000],['Revised forecast',1250]],1250)+'<p>25% increase in this fictional case. Review comparable scope and anticipated revisions before deciding on an allowance.</p>'+flow('Engineering verifies scope','Document the experience','Share with Engineering and Estimating','Decide whether it applies')+refs(['LL-001','S-A2']))+
+ '<div class="stack">'+(rows.map(x=>{
+  const tracking=(x.applications||[]).filter(y=>y.week<=settings.week);
+  const detail='<p><strong>Experience:</strong> '+esc(x.experience)+'</p><p><strong>Recommendation:</strong> '+esc(x.recommendation)+'</p><p><strong>Recipients:</strong> '+esc((x.recipients||[]).join(', ')||'None yet')+'</p>'+refs(x.refs)+history(x.versions.filter(v=>v.week<=settings.week))+
+  '<h3>Departmental application and feedback</h3>'+(tracking.length?'<ul>'+tracking.map(y=>'<li>'+esc(y.dept+' · '+y.phase+' · '+y.feedback+(y.evidence?' · Evidence: '+y.evidence:''))+'</li>').join('')+'</ul>':'<p>No evidence of application recorded.</p>');
+  const form=settings.week===2?'<form data-kind="lesson" data-id="'+x.id+'">'+field('Recommended future application','recommendation',x.recommendation)+recipientChecks(x.recipients)+lessonChecks()+'<div class="row">'+btn('Verify and share lesson','primary')+'</div></form>'+
+   (x.status==='Verified'?'<form data-kind="application" data-id="'+x.id+'"><div class="cols">'+select('Department applying the lesson','dept',x.recipients,x.recipients[0])+select('Application stage','phase',['Considered','Applied','Evaluated','Deferred','Not applicable'],'Considered')+'</div>'+field('Department feedback or evaluation result','feedback')+input('Supporting evidence for applied or evaluated','evidence')+btn('Record application feedback')+'</form>':''):'';
+  return record(x.id,x.title,esc(x.project+' · '+x.category)+' · '+status(x.status),detail+form);
+ }).join('')||empty)+'</div>'+
+ (settings.week===2?'<details class="card record"><summary>Contribute a fictional lesson</summary><form data-kind="contribute">'+input('Lesson title','title')+select('Project','project',Object.keys(seed.projects),'Alpha')+select('Contributing department','dept',seed.departments,'Project Controls')+field('Original experience','experience')+field('Recommended future application','recommendation')+input('Source ID (such as S-A2)','ref')+btn('Save draft lesson','primary')+'</form></details>':'')+
+
+ (settings.week===2?card('Lesson review and sharing exercise','<p>Edit the simulated recommendation using the source. Confirm the experience and choose who should receive it.</p>'+refs(['S-A2','S-L2','LL-001'])+
+ '<details><summary>Optional suggested guidance</summary><p>Review engineering scope assumptions and anticipated design revisions when developing labor estimates for similar projects. Determine appropriate allowances based on each project’s requirements.</p></details>'+
+ '<form data-kind="lesson" data-id="LL-001">'+field('Simulated AI-generated recommendation','recommendation',lessonDraft)+recipientChecks(['Engineering','Estimating'])+lessonChecks()+btn('Verify and share scoped recommendation','primary')+'</form>'):'');
+}
+const lessonDraft='Increase all future engineering labor budgets by 25% to account for design revisions.';
+function recipientChecks(selected=[]){
+ return '<fieldset><legend>Recipient departments</legend>'+seed.departments.map(x=>'<label class="check"><input type="checkbox" name="recipient" value="'+esc(x)+'"'+(selected.includes(x)?' checked':'')+'> '+esc(x)+'</label>').join('')+'</fieldset>';
+}
+function lessonChecks(){
+ return ['verified|I checked source accuracy.','context|I verified the cause and context.','scope|I corrected unsupported generalizations.','confirmed|Affected departments confirmed the recommendation.'].map(item=>{
+  const [name,label]=item.split('|');return '<label class="check"><input type="checkbox" name="'+name+'"> '+label+'</label>';
+ }).join('');
+}
+function reviewView(){
+ const all=reviews(),rows=all.filter(x=>matches(x)&&(!metricFilter||pendingReview(x)));
+ const queue=card('Review queue','<div class="row">'+[['Pending','Pending review'],['Published','Approved'],['Returned','Returned for revision'],['Rejected','Rejected'],['Reopened','Reopened or requiring correction']].map(([v,label])=>'<button type="button" data-queue="'+v+'">'+label+' · '+all.filter(x=>x.status===v).length+'</button>').join('')+'<button type="button" data-queue="">All reviews</button></div>');
+ const r=rows.find(x=>x.id===reviewId)||rows[0];
+ if(!r) return queue+scopeFilters(reviewStates)+empty;
+ const locked=settings.week===1;
+ const errors=r.error?'<p class="notice warn">This simulated AI-generated draft intentionally contains an error for training purposes. Review the original source, identify the error and correct the draft before approving it.</p>':'<p class="notice">This accurate simulated draft still needs human review and departmental confirmation.</p>';
+ const form=!locked&&r.status!=='Published'?'<form data-kind="review" data-id="'+r.id+'">'+'<input type="hidden" name="basis" value="'+revisionCount(r.target)+'">'+field('Human-reviewed version','text',r.text||r.draft)+
+ (r.target.startsWith('A-')?'<div class="cols">'+input('Confirmed responsible roles','owner',r.owner||'')+input('Confirmed due date or pending status','due',r.due||'')+'</div>':'')+
+ field('Reviewer notes or reason for return/rejection','reason')+
+ '<label class="check"><input type="checkbox" name="verified"> I checked accuracy, completeness, and unresolved uncertainty against the source.</label><label class="check"><input type="checkbox" name="confirmed"> Relevant departments confirmed the wording, responsibilities, and timing where applicable.</label><label class="check"><input type="checkbox" name="sharing"> I checked that the audience can receive this information.</label>'+
+ '<div class="row"><button name="intent" value="publish" class="primary">Approve and publish</button><button name="intent" value="return">Return for revision</button><button name="intent" value="reject">Reject draft</button></div></form>':'';
+ const reopen=!locked&&r.status==='Published'?'<form data-kind="correction" data-id="'+r.id+'">'+select('Correction category','category',['Incorrect responsibility','Inaccurate information','Missing context','Unsupported financial assumptions','Confidentiality concerns','Other issues'],'Incorrect responsibility')+field('Correction request and supporting reason','reason')+'<div class="row"><button name="intent" value="request">Submit correction request</button><button name="intent" value="reopen">Reopen for correction</button></div></form>':'';
+ const workspace=card(r.id+' · '+r.title,status(r.status)+errors+'<p><strong>Relevant departments:</strong> '+esc(r.depts.join(', '))+' · <strong>Intended destination:</strong> '+esc(r.target)+'</p>'+refs([r.target])+(r.history.some(x=>x.event==='Employee correction request')&&r.status==='Published'?'<p class="notice warn">Correction requested. The approved version remains visible pending review.</p>':'')+
+ '<div class="cols"><section class="card"><h3>Original fictional source</h3><p class="source">'+esc(state.sources[r.source].text)+'</p>'+refs([r.source,r.target])+'</section><section class="card"><h3>Original simulated AI draft</h3><p>'+esc(r.draft)+'</p></section></div>'+
+ '<details class="utility"><summary>Show suggested correction</summary><p>'+esc(r.suggestion)+'</p></details>'+form+reopen+
+ (r.status==='Published'?'<p class="notice"><strong>Published:</strong> '+esc(r.published.text)+'</p>':'')+
+ (r.status==='Reopened'?'<p class="notice warn">Flagged for correction. The last publication remains in history and is withheld from verified updates.</p>':'')+
+ history(r.history.filter(x=>x.week<=settings.week)));
+ return queue+scopeFilters(reviewStates)+card('Simulated AI review scenarios',
+ '<p>Four examples contain intentional training errors and two are accurate. These selected cases are not an AI accuracy rate.</p>'+flow('Original source','Unverified AI draft','Human review and departmental confirmation','Approved shared record')+flow('Employee raises concern','Reviewer reopens','Previous version stays in history','People verify correction'))+
+ '<div class="row filters"><label>Review scenario <select id="reviewPick">'+rows.map(y=>'<option value="'+y.id+'"'+(y.id===r.id?' selected':'')+'>'+esc(y.id+' · '+y.title+' · '+y.status)+'</option>').join('')+'</select></label></div>'+workspace+
+ exercise('correction','Correction request exercise','A published action lists the wrong role. How should someone challenge it?',['Edit the original source','Submit a reason and supporting source for correction','Ignore it because it was already published'],1,'A person can request correction. The reviewer can reopen it while keeping the previous publication in history.');
+}
+function exercise(id,title,prompt,answers,right,explanation){
+ return '<details class="card record sectionhelp"><summary>'+esc(title)+'</summary><p>'+esc(prompt)+'</p><form data-kind="exercise" data-right="'+right+'" data-feedback="'+esc(explanation)+'"><fieldset><legend>Choose a response</legend>'+answers.map((a,i)=>'<label class="check"><input type="radio" name="choice" value="'+i+'"> '+esc(a)+'</label>').join('')+'</fieldset>'+btn('Check answer')+' <button type="reset">Try again</button><p class="result" role="status"></p></form></details>';
+}
+const guideLink='<a href="guide.html">Open the Responsible AI Implementation Guide</a>';
+function help(){return card('Status definitions','<p><strong>Actions:</strong> Open means the responsibility remains outstanding. In progress means work started. Blocked means a dependency prevents progress. Resolved requires evidence and confirmed responsibilities. Reopened and Cancelled require a reason. Cancelled records are counted separately from resolved and outstanding.</p><p><strong>Risks and opportunities:</strong> New and Under assessment track early review. Open, Response underway, and Monitoring are active states. Outcome confirmed and Closed require verified evidence. Reopened and Cancelled require a reason.</p><p><strong>Lessons:</strong> Draft awaits verification. Verified means the experience has supporting evidence. Considered, Applied and Evaluated describe separate departmental feedback.</p>')+card('Try the two fictional pilots','<ol><li>Set Week 2 and clear global filters. In AI Review select AI-002. Compare the supplier wording and publish the corrected status after confirmation.</li><li>Select AI-001. Compare the Engineering and Procurement statements, correct A-002 and confirm responsibilities and timing. Publish, then inspect Action Items and Overview.</li></ol><p>Week 1 is a historical snapshot. Week 2 accepts edits. Audience filters change presentation only.</p>')+
+ card('How the records connect',flow('Meeting evidence','Weekly update','Action or Risk/Ops','Verified lesson','Departmental application')+'<p>Use a record ID button to open its source or linked record.</p><button data-sync type="button">Check shared status for A-002</button><p id="sync-result" role="status"></p>')+
+ card('Use the guide and the hub',flow('Guide: learn responsible adoption','Hub: practice reviewing and coordinating')+'<p>'+guideLink+'</p>');}
+function about(){return card('Research question','<p>How can organizations responsibly use AI to improve communication, collaboration, and knowledge sharing across departments while maintaining human oversight and accountability?</p><p>Shared records support collaboration. Verification and correction protect staff from inaccurate assignments. The learning register helps future teams reuse confirmed context.</p>')+
+ card('Prototype boundaries','<p>All project information and AI drafts are fictional and predefined. Department confirmations are simulated. This file has no live AI, production authentication, access controls, or company deployment. The demonstration does not measure workplace benefit or real savings.</p><p>'+ (persistent?'Changes are saved in browser-local storage where supported.':'Browser storage is unavailable. Changes last in this tab only.')+' Audience filters are presentation controls.</p><p>'+guideLink+'</p>');}
+function feedback(){return '<section id="participant-feedback" class="card sheet"><h2>Participant Feedback</h2><p>Help evaluate the clarity and usability of the hub. The questionnaire takes about 2–3 minutes. Participation is voluntary. Please omit names, company information and confidential details.</p><p>Online submissions require an internet connection. The questionnaire link will appear here after it is connected and verified.</p></section><p><a href="index.html">Project home</a></p>'; }
+const renderers={overview,weekly,actions:actionView,risk:riskView,lessons:lessonView,review:reviewView,help,about,feedback};
+function render(){
+ const [title,desc]=sections[view];
+ $('content').innerHTML='<header class="pagehead"><h1 id="view-title" tabindex="-1">'+title.replaceAll('&','&amp;')+'</h1><p class="muted">'+esc(desc)+'</p></header>'+renderers[view]();
+ for(const b of document.querySelectorAll('nav [data-view]')){ if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+ if(pendingFocus){$(pendingFocus)?.focus();pendingFocus='';}
+ const calc=document.querySelector('form[data-kind="calculator"]');if(calc)calculateRisk(calc);
+}
+function changeView(v,focus=true){
+ view=v;opened='';query='';statusFilter='';categoryFilter='';metricFilter='';
+ if(focus)pendingFocus='view-title';
+ render();
+}
+function requireText(s){return String(s||'').trim();}
+function report(s){$('notice').textContent=s;}
+function fin(fd,name){const raw=requireText(fd.get(name));return raw===''?null:Number(raw);}
+function revisionCount(id){
+ const record=[...state.actions,...state.lessons,...state.risks].find(x=>x.id===id);
+ return (record?.versions.length||0)+state.reviews.filter(x=>x.target===id).reduce((n,x)=>n+x.history.length,0);
+}
+function publish(r,fd,text,reason){
+ if(r.status==='Published'||state.reviews.some(x=>x.id!==r.id&&x.target===r.target&&['Published','Reopened'].includes(x.status)))return report('An approval or active correction already exists for this destination. Review that record to avoid conflicting publication.');
+ if(Number(fd.get('basis'))!==revisionCount(r.target))return report('A newer version exists. Reopen the review and verify the latest information.');
+ const owner=requireText(fd.get('owner'));const due=requireText(fd.get('due'));
+ if(!fd.has('verified')||!fd.has('confirmed')||!fd.has('sharing')||!text)return report('Complete the verified version and all three confirmation checks before publishing.');
+ if(r.error&&text===r.draft)return report('Correct the intentional training error before publishing.');
+ if(r.target.startsWith('A-')&&(!owner||!due))return report('Enter confirmed responsibilities and a due date or pending status.');
+ const target=state.actions.find(y=>y.id===r.target);
+ if(target&&target.versions.at(-1).status==='Resolved')return report('Reopen the resolved action in the action register before changing its confirmed commitment.');
+ r.text=text;r.owner=owner;r.due=due;r.status='Published';r.published={text,owner,due,reason};
+ r.history.push({week:2,event:'Published',text,owner,due,reason});
+ if(target){
+  const previous=latest(target.versions,2);
+  target.versions.push({...previous,week:2,snapshotWeek:2,text,owner,due,verified:true,progress:'Reviewed version published from '+r.id+'.',event:'Published from '+r.id});
+ }
+ const lesson=state.lessons.find(y=>y.id===r.target);
+ if(lesson){const previous=latest(lesson.versions,2);lesson.versions.push({...previous,week:2,status:'Verified',recommendation:text,event:'Verified from '+r.id});}
+ const risk=state.risks.find(y=>y.id===r.target);
+ if(risk){const previous=latest(risk.versions,2);risk.versions.push({...previous,week:2,verified:true,progress:text,event:'Verified from '+r.id});}
+ save(r.id+' published to '+r.target+'.');
+}
+document.addEventListener('submit',event=>{
+ const form=event.target;
+ const kind=form.dataset.kind;
+ if(!kind)return;
+ event.preventDefault();
+ const data=new FormData(form);
+ const intent=event.submitter?.value;
+ const id=form.dataset.id;
+ if(!['exercise','calculator','opportunityExercise'].includes(kind)&&!refreshSharedState())return;
+ if(kind==='exercise'){
+  const choice=data.get('choice');
+  form.querySelector('.result').textContent=choice===null?'Select a response first.':(choice===form.dataset.right?'Correct. ':'Consider the recommended response. ')+form.dataset.feedback;
+  return;
+ }
+ if(kind==='calculator'){return calculateRisk(form);}
+ if(kind==='opportunityExercise'){
+  const classification=data.get('classification');
+  const corrected=fin(data,'corrected');
+  form.querySelector('.result').textContent=!data.has('sourceChecked')?'Check S-C2 first and confirm the source review.':
+   classification==='Confirmed outcome'&&corrected===38000?'Correct. $45,000 remains potential. $38,000 is supported by comparable fictional invoices.':'Review the source again. Separate the early estimate and the recorded outcome.';
+  return;
+ }
+ if(settings.week!==2)return report('Week 1 is historical.');
+ opened=id;
+ if(kind==='action'){
+  const a=state.actions.find(y=>y.id===id);
+  const previous=latest(a.versions,2);
+  const patch=Object.fromEntries(['text','owner','due','status','priority','blocker','progress','evidence','completion','nextReview','transfer','reason'].map(k=>[k,requireText(data.get(k))]));
+  if(!patch.text||!patch.owner||!patch.due)return report('Enter the description, responsibility and due date or pending status.');
+  if(!data.has('verified'))return report('Confirm responsibilities with the affected departments before saving the weekly update.');
+  if(!patch.progress||!patch.nextReview)return report('Enter weekly progress and next review timing.');
+  if(['Cancelled','Reopened'].includes(patch.status)&&!patch.reason)return report('Document the reason for cancelling or reopening.');
+  if(patch.status==='Resolved'){
+   if(id==='A-002'&&patch.transfer)return report('A-002 remains with Engineering, Procurement and Project Controls. Do not transfer its operational blocker to another action.');
+   if(id==='A-002'&&patch.blocker)return report('A-002 cannot be resolved while the design approval and purchase order dependency remains unresolved.');
+   if(!patch.evidence)return report('Resolution needs supporting evidence and a recorded outcome.');
+   const follow=state.actions.find(x=>x.id===patch.transfer.toUpperCase()&&x.project===a.project&&x.id!==id);
+   if(patch.blocker&&(!follow||!openAction(latest(follow.versions,2))||!latest(follow.versions,2).verified))
+     return report('Clear the blocker or transfer it to a verified outstanding follow-up action on this project.');
+   if(patch.blocker){
+    const v=latest(follow.versions,2);
+    follow.versions.push({...v,week:2,snapshotWeek:2,blocker:[v.blocker,'From '+id+': '+patch.blocker].filter(Boolean).join(' · '),event:'Accepted blocker transfer from '+id});
+    follow.refs=[...follow.refs,{week:2,id}];patch.transfer=follow.id;
+   }
+   if(!patch.blocker)patch.transfer='';
+  }
+  a.versions.push({...previous,...patch,verified:data.has('verified'),week:2,snapshotWeek:2,event:'Weekly action edit'});
+  return save(id+' updated. Related risk and lesson decisions stay separate.');
+ }
+ if(kind==='risk'){
+  const a=state.risks.find(y=>y.id===id),previous=latest(a.versions,2);
+  const original=fin(data,'original'),remaining=fin(data,'remaining'),prob=fin(data,'prob');
+  if((original!=null&&original<0)||(remaining!=null&&remaining<0)||(prob!=null&&(prob<0||prob>100)))return report('Check the financial amount and probability range.');
+  const outcome=requireText(data.get('outcome')),nextStatus=data.get('status');
+  const reason=requireText(data.get('reason')),confirmedAmount=fin(data,'confirmedAmount');
+  if(['Closed','Outcome confirmed','Reopened','Cancelled'].includes(nextStatus)&&!reason&&nextStatus!==previous.status)return report('Record the reason for the status decision.');
+  if(['Closed','Outcome confirmed'].includes(nextStatus)&&(!data.has('verified')||!outcome))return report('Record and verify the outcome before closing or confirming.');
+  if(confirmedAmount!=null&&(confirmedAmount<0||!data.has('verified')||!['Closed','Outcome confirmed'].includes(nextStatus)))return report('A confirmed amount needs a nonnegative value and a verified outcome.');
+  if(!data.has('verified'))return report('Verify the Risk/Ops update before it replaces the displayed assessment.');
+  a.versions.push({...previous,week:2,original,remaining,prob,status:nextStatus,outcome,reason,confirmedAmount,verified:data.has('verified'),progress:requireText(data.get('progress')),strategy:requireText(data.get('strategy')),event:'Risk/Ops review'});
+  return save(id+' updated.');
+ }
+ if(kind==='lesson'){
+  const a=state.lessons.find(y=>y.id===id),previous=latest(a.versions,2);
+  const recommendation=requireText(data.get('recommendation')),recipients=data.getAll('recipient');
+  if(!['verified','context','scope','confirmed'].every(k=>data.has(k))||!recommendation||!recipients.length)return report('Complete all verification checks, enter a recommendation and select at least one recipient.');
+  if(id==='LL-001'&&recommendation===lessonDraft)return report('Replace the blanket 25% rule with a scoped recommendation.');
+  a.versions.push({...previous,week:2,recommendation,status:'Verified',recipients:[...new Set([...(previous.recipients||[]),...recipients])],text:recommendation,event:'Shared with '+recipients.join(', ')});
+  return save(id+' verified and shared in the simulation.');
+ }
+ if(kind==='application'){
+  const a=state.lessons.find(y=>y.id===id);
+  const feedback=requireText(data.get('feedback'));
+  const prior=latest(a.versions,2),dept=data.get('dept'),phase=data.get('phase'),evidence=requireText(data.get('evidence'));
+  if(prior.status!=='Verified'||!prior.recipients.includes(dept)||!feedback)return report('Select a receiving department and enter feedback for a verified lesson.');
+  if(['Applied','Evaluated'].includes(phase)&&!evidence)return report('Application and evaluation claims need supporting evidence.');
+  a.applications.push({week:2,dept,phase,feedback,evidence});
+  return save('Department feedback recorded for '+id+'.');
+ }
+ if(kind==='contribute'){
+  const title=requireText(data.get('title')),experience=requireText(data.get('experience')),recommendation=requireText(data.get('recommendation')),ref=requireText(data.get('ref'));
+  if(!title||!experience||!recommendation||!Object.hasOwn(state.sources,ref))return report('Enter a title, experience, recommendation and an existing source ID.');
+  const newId='LL-'+String(state.lessons.length+1).padStart(3,'0');
+  state.lessons.push({id:newId,title,experience,project:data.get('project'),depts:[data.get('dept')],week:2,category:'Employee contribution',refs:[ref],applications:[],versions:[{week:2,status:'Draft',recommendation,recipients:[],event:'Employee draft'}]});
+  return save(newId+' saved as a draft.');
+ }
+ const r=state.reviews.find(y=>y.id===id);
+ const reason=requireText(data.get('reason'));
+ if(kind==='review'){
+  const text=requireText(data.get('text'));
+  if(intent==='publish')return publish(r,data,text,reason);
+  if(!reason)return report('Enter the reason before returning or rejecting a draft.');
+  r.status=intent==='return'?'Returned':'Rejected';r.text=text;
+  r.history.push({week:2,event:r.status,text,reason});
+  return save(id+' '+r.status.toLowerCase()+'.');
+ }
+ if(kind==='correction'){
+  if(!reason||r.status!=='Published')return report('Choose a published version and describe what needs correction and why.');
+  const category=data.get('category');
+  r.history.push({week:2,event:intent==='reopen'?'Reopened for correction':'Employee correction request',reason:category+' · '+reason,text:r.published.text});
+  if(intent==='reopen'){
+   r.status='Reopened';
+   const a=state.actions.find(x=>x.id===r.target);
+   if(a){const previous=latest(a.versions,2);a.versions.push({...previous,week:2,status:'Reopened',verified:false,progress:'Flagged for correction from '+id,event:'Reopened publication'});}
+   const l=state.lessons.find(x=>x.id===r.target);
+   if(l){const previous=latest(l.versions,2);l.versions.push({...previous,week:2,status:'Under review',event:'Reopened publication'});}
+   const risk=state.risks.find(x=>x.id===r.target);
+   if(risk){const previous=latest(risk.versions,2);risk.versions.push({...previous,week:2,verified:false,progress:'Flagged for correction from '+id,event:'Reopened publication'});}
+  }
+  return save(intent==='reopen'?'Publication reopened and flagged. Previous versions are preserved.':'Correction request recorded.');
+ }
+});
+document.addEventListener('reset',event=>{if(event.target.dataset.kind==='exercise')event.target.querySelector('.result').textContent='';});
+document.addEventListener('input',event=>{
+ const form=event.target.closest('form[data-kind="calculator"]');
+ if(form)calculateRisk(form);
+});
+document.addEventListener('change',event=>{
+ const id=event.target.id,value=event.target.value;
+ if(Object.hasOwn(settings,id)){settings[id]=id==='week'?Number(value):value;opened='';render();}
+ else if(id==='search'){query=value;pendingFocus='search';render();}
+ else if(id==='statusFilter'){statusFilter=value==='All statuses'?'':value;pendingFocus=id;render();}
+ else if(id==='categoryFilter'){categoryFilter=value==='All categories'?'':value;pendingFocus=id;render();}
+ else if(id==='reviewPick'){reviewId=value;pendingFocus=id;render();}
+});
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ if(b.dataset.view){changeView(b.dataset.view);return;}
+ if(b.dataset.metricView){changeView(b.dataset.metricView,false);metricFilter=b.dataset.metricFilter||'';pendingFocus='view-title';render();return;}
+ if(b.hasAttribute('data-queue')){statusFilter=b.dataset.queue;metricFilter='';pendingFocus='statusFilter';render();return;}
+ if(b.dataset.review){reviewId=b.dataset.review;pendingFocus='reviewPick';render();return;}
+ if(b.hasAttribute('data-agenda')){
+  const a=actions().filter(x=>openAction(x)&&x.verified);
+  const u=weeklyRows().filter(x=>!x.flagged);
+  $('agenda').innerHTML='<ol>'+
+   [['Review previous action items',a.filter(x=>x.week<settings.week).map(x=>x.id)],
+    ['Review budget and forecast developments',u.filter(x=>x.categories['Financial updates']).map(x=>x.id)],
+    ['Review departmental dependencies',a.filter(x=>x.kind==='Interdepartmental').map(x=>x.id)],
+    ['Review risks and opportunities',riskRows().filter(x=>x.verified).map(x=>x.id)],
+    ['Discuss new developments',u.map(x=>x.id)],
+    ['Confirm responsibilities and next steps',a.map(x=>x.id)]]
+   .map(([title,ids])=>'<li>'+title+refs(ids)+'</li>').join('')+'</ol>';
+ }
+ if(b.hasAttribute('data-sync')){
+  const a=state.actions.find(x=>x.id==='A-002'),v=latest(a.versions);
+  $('sync-result').textContent='A-002 is '+v.status.toLowerCase()+' in Week '+settings.week+'. '+v.progress+' These values come from the Action Items register.';
+ }
+ const id=b.dataset.ref;
+ if(!id)return;
+ if(Object.hasOwn(state.sources,id)){
+  const source=state.sources[id];
+  if(source.week>settings.week){report('This source belongs to a later week.');return;}
+  $('source-title').textContent=id+' · '+source.title;$('source-body').textContent=source.text;$('source-dialog').showModal();return;
+ }
+ const target=id.startsWith('A-')?'actions':id.startsWith('LL-')?'lessons':id.startsWith('U-')?'weekly':'risk';
+ changeView(target,false);opened=id;render();
+ const item=[...document.querySelectorAll('[data-record]')].find(x=>x.dataset.record===id);
+ if(item){item.querySelector('summary').focus();item.scrollIntoView({block:'nearest'});}else{report('This record is outside the current reporting period or filters.');$('view-title').focus();}
+});
+$('reset').addEventListener('click',()=>$('reset-dialog').showModal());
+$('reset-dialog').addEventListener('close',()=>{
+ if($('reset-dialog').returnValue!=='reset')return;
+ state=clone(seed);settings.week=2;settings.project='All projects';settings.department='All departments';settings.audience='Project Teams';reviewId='AI-001';scopes();changeView('overview');save('Original fictional dataset restored.');
+});
+const mobile=matchMedia('(max-width:700px)');
+function menuState(){const nav=$('navigation');nav.hidden=mobile.matches;$('menu').setAttribute('aria-expanded',String(!nav.hidden));}
+$('menu').addEventListener('click',()=>{const nav=$('navigation');nav.hidden=!nav.hidden;$('menu').setAttribute('aria-expanded',String(!nav.hidden));});
+mobile.addEventListener('change',menuState);menuState();scopes();render();
+if(!persistent) report('Browser storage is unavailable. Changes last for this tab only.');
+</script></body></html>
